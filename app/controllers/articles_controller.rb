@@ -1,7 +1,9 @@
 class ArticlesController < ApplicationController
+  before_action :set_article, only: [ :show, :edit, :update, :destroy ]
+
+
   # GET /articles/:id. gets a specific article from the database
   def show
-    @article = Article.find(params[:id])
   end
 
   # GET /articles. gests all articles from the database
@@ -16,12 +18,11 @@ class ArticlesController < ApplicationController
 
   # GET /articles/:id/edit. displays a form for editing an existing article
   def edit
-    @article = Article.find(params[:id])
   end
 
   # POST /articles. creates a new article in the database
   def create
-    @article = Article.new(params.require(:article).permit(:title, :description))
+    @article = Article.new(article_params)
 
     if @article.save
       flash[:notice] = "Article was successfully created"
@@ -32,8 +33,7 @@ class ArticlesController < ApplicationController
   end
 
   def update
-    @article = Article.find(params[:id])
-    if @article.update(params.require(:article).permit(:title, :description))
+    if @article.update(article_params)
       flash[:notice] = "Article was successfully updated"
       redirect_to @article
     else
@@ -42,9 +42,18 @@ class ArticlesController < ApplicationController
   end
 
   def destroy
-    @article = Article.find(params[:id])
     if @article.destroy
       redirect_to articles_path
     end
+  end
+
+  private
+
+  def set_article
+    @article = Article.find(params[:id])
+  end
+
+  def article_params
+    params.require(:article).permit(:title, :description)
   end
 end
