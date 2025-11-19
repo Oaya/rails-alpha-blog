@@ -8,4 +8,20 @@ class ArticlesController < ApplicationController
   def index
     @articles = Article.all
   end
+
+  #GET /articles/new. displays a form for creating a new article
+  def new
+    @article = Article.new
+  end
+
+  #POST /articles. creates a new article in the database
+  def create
+    @article = Article.new(params.require(:article).permit(:title, :description))
+
+    if @article.save
+      redirect_to @article
+    else
+      render 'new'
+    end
+  end
 end
