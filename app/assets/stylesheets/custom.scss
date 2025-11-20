@@ -1,5 +1,5 @@
 .navbar {
-	background-color: black !important;
+	background-color: #222831 !important;
 }
 
 .nav-link {
@@ -36,6 +36,11 @@ body {
 	flex: 1 0 auto;
 }
 
-#sticky-footer {
+.sticky-footer {
 	flex-shrink: none;
+	background-color: #393e46;
+}
+
+.article-form-bg {
+	background-color: #948979;
 }
