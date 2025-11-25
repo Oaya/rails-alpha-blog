@@ -9,12 +9,14 @@
         </div>
         <div class="card-body">
           <div class="card-text text-start"><%= simple_format(@article.description) %></div>
-          <button type="button" class="btn btn-outline-info">
-            <%= link_to 'Edit', edit_article_path(@article), class: "text-info text-decoration-none" %>
-          </button>
-          <button type="button" class="btn btn-outline-danger">
-            <%= link_to 'Delete', article_path(@article), class: "text-danger text-decoration-none", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-          </button>
+          <% if logged_in? && current_user == @article.user %>
+            <button type="button" class="btn btn-outline-info">
+              <%= link_to 'Edit', edit_article_path(@article), class: "text-info text-decoration-none" %>
+            </button>
+            <button type="button" class="btn btn-outline-danger">
+              <%= link_to 'Delete', article_path(@article), class: "text-danger text-decoration-none", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+            </button>
+          <% end %>
         </div>
         <div class="card-footer text-muted">
           <small>

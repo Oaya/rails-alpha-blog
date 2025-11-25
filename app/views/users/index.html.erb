@@ -11,11 +11,13 @@
             <h5 class="card-title"><%= link_to avatar_for(user) %></h5>
             <p class="card-text"><%= pluralize(user.articles.count, "article") %></p>
             <button type="button" class="btn btn-outline-success">
-              <%= link_to 'View', user, class: "text-success text-decoration-none" %>
+              <%= link_to 'View Profile', user, class: "text-success text-decoration-none" %>
             </button>
-            <button type="button" class="btn btn-outline-info">
-              <%= link_to 'Edit', edit_user_path(user), class: "text-info text-decoration-none" %>
-            </button>
+            <% if logged_in? && current_user == user %>
+              <button type="button" class="btn btn-outline-info">
+                <%= link_to 'Edit Profile', edit_user_path(user), class: "text-info text-decoration-none" %>
+              </button>
+            <% end %>
           </div>
           <div class="card-footer text-muted">
             <small>
