@@ -30,7 +30,7 @@ class UsersController < ApplicationController
   def update
     if @user.update(user_params)
       flash[:notice] = "User was successfully updated"
-      redirect_to articles_path
+      redirect_to @user
     else
       render :edit, status: :unprocessable_entity
     end
