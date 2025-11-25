@@ -8,7 +8,7 @@ class ArticlesController < ApplicationController
 
   # GET /articles. gests all articles from the database
   def index
-    @articles = Article.all
+    @articles = Article.paginate(page: params[:page], per_page: 2)
   end
 
   # GET /articles/new. displays a form for creating a new article
