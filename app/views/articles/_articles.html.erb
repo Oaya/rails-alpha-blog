@@ -14,7 +14,7 @@
             <button type="button" class="btn btn-outline-success">
               <%= link_to 'View', article_path(article), class: "text-success text-decoration-none" %>
             </button>
-            <% if logged_in? && article.user == current_user %>
+            <% if logged_in? && ( article.user == current_user || current_user.admin ) %>
               <button type="button" class="btn btn-outline-info">
                 <%= link_to 'Edit', edit_article_path(article), class: "text-info text-decoration-none" %>
               </button>

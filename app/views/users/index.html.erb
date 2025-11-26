@@ -13,10 +13,17 @@
             <button type="button" class="btn btn-outline-success">
               <%= link_to 'View Profile', user, class: "text-success text-decoration-none" %>
             </button>
-            <% if logged_in? && current_user == user %>
-              <button type="button" class="btn btn-outline-info">
-                <%= link_to 'Edit Profile', edit_user_path(user), class: "text-info text-decoration-none" %>
-              </button>
+            <% if logged_in? %>
+              <% if current_user == user %>
+                <button type="button" class="btn btn-outline-info">
+                  <%= link_to 'Edit Profile', edit_user_path(user), class: "text-info text-decoration-none" %>
+                </button>
+              <% end %>
+              <% if current_user.admin %>
+                <button type="button" class="btn btn-outline-danger">
+                  <%= link_to 'Delete Profile', user_path(user), class: "text-danger text-decoration-none",  data: {turbo_method: :delete, turbo_confirm: "Are you sure you want to delete user and associated articles?"} %>
+                </button>
+              <% end %>
             <% end %>
           </div>
           <div class="card-footer text-muted">
