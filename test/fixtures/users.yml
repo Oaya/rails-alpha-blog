@@ -1,0 +1,4 @@
+one:
+  username: MyUser
+  email: myuser@example.com
+  password_digest: <%= BCrypt::Password.create('password') %>
