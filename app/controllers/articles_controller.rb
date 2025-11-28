@@ -15,6 +15,7 @@ class ArticlesController < ApplicationController
 
   # GET /articles/new. displays a form for creating a new article
   def new
+    @categories = Category.all
     @article = Article.new
   end
 
@@ -57,7 +58,7 @@ class ArticlesController < ApplicationController
   end
 
   def article_params
-    params.require(:article).permit(:title, :description)
+    params.require(:article).permit(:title, :description, category_ids: [])
   end
 
   def require_same_user
