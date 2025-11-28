@@ -14,11 +14,11 @@ end
 
 class ActionDispatch::IntegrationTest
   # Helper available in all integration tests
-  def sign_in_as(user, password: "password")
+  def sign_in_as(user)
     post login_path, params: {
       session: {
         email: user.email,
-        password: password
+        password: "password"
       }
     }
   end
