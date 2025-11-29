@@ -10,19 +10,19 @@
           <div class="card-body">
             <h5 class="card-title"><%= link_to avatar_for(user) %></h5>
             <p class="card-text"><%= pluralize(user.articles.count, "article") %></p>
-            <button type="button" class="btn btn-outline-success">
-              <%= link_to 'View Profile', user, class: "text-success text-decoration-none" %>
-            </button>
+
+            <%= link_to 'View Profile', user, class: "btn custom-btn me-2" %>
+
             <% if logged_in? %>
               <% if current_user == user %>
-                <button type="button" class="btn btn-outline-info">
-                  <%= link_to 'Edit Profile', edit_user_path(user), class: "text-info text-decoration-none" %>
-                </button>
+
+                <%= link_to 'Edit Profile', edit_user_path(user), class: "btn custom-btn me-2" %>
+
               <% end %>
               <% if current_user.admin %>
-                <button type="button" class="btn btn-outline-danger">
-                  <%= link_to 'Delete Profile', user_path(user), class: "text-danger text-decoration-none",  data: {turbo_method: :delete, turbo_confirm: "Are you sure you want to delete user and associated articles?"} %>
-                </button>
+
+                <%= link_to 'Delete Profile', user_path(user), class: "btn custom-btn me-2",  data: {turbo_method: :delete, turbo_confirm: "Are you sure you want to delete user and associated articles?"} %>
+
               <% end %>
             <% end %>
           </div>

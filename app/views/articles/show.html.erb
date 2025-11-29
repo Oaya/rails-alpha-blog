@@ -6,16 +6,21 @@
         <div class="card-header fst-italic">
           By: <%= @article.user.username if @article.user%>
           <%= link_to avatar_for(@article.user), user_path(@article.user)%>
+
+          <% if @article.categories.any? %>
+            <div class="mt-2">
+              <%= render @article.categories %>
+            </div>
+          <% end %>
+
         </div>
         <div class="card-body">
           <div class="card-text text-start"><%= simple_format(@article.description) %></div>
           <% if logged_in? && (current_user == @article.user || current_user.admin )%>
-            <button type="button" class="btn btn-outline-info">
-              <%= link_to 'Edit', edit_article_path(@article), class: "text-info text-decoration-none" %>
-            </button>
-            <button type="button" class="btn btn-outline-danger">
-              <%= link_to 'Delete', article_path(@article), class: "text-danger text-decoration-none", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-            </button>
+
+            <%= link_to 'Edit', edit_article_path(@article), class: "btn custom-btn me-2" %>
+            <%= link_to 'Delete', article_path(@article), class: "btn custom-btn me-2", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+
           <% end %>
         </div>
         <div class="card-footer text-muted">

@@ -89,3 +89,29 @@ body {
 .flickr_pagination .next_page {
 	margin-left: 1em;
 }
+
+.category,
+.category:hover,
+.category:focus {
+	text-decoration: none !important;
+	background-color: #948979;
+}
+
+a.card-title,
+a.card-title:hover,
+a.card-title:focus {
+	color: #393e46 !important;
+}
+
+.btn.custom-btn {
+	background-color: #dfd0b8;
+	color: #fff !important;
+	text-decoration: none !important;
+	border: none;
+}
+
+.btn.custom-btn:hover,
+.btn.custom-btn:focus {
+	background-color: #cbbd9e;
+	color: #fff !important;
+}
