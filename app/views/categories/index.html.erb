@@ -14,6 +14,10 @@
             <p class="card-text">
               <%= pluralize(category.articles.count, "category") %>
             </p>
+
+            <% if logged_in? && current_user.admin? %>
+              <%= link_to 'Edit', edit_category_path(category), class: "btn custom-btn me-2" %>
+            <% end %>
           </div>
           <div class="card-footer text-muted">
             <small>

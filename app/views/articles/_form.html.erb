@@ -37,6 +37,9 @@
         </div>
       </div>
     <% end %>
-    <%= link_to '[ Cancel and return to articles listing ]', articles_path, class: "d-flex justify-content-center mb-3" %>
+    <% if logged_in? %>
+      <%= link_to '[ Cancel and return to articles listing ]', articles_path, class: "d-flex justify-content-center mb-3" %>
+    <% end %>
+
   </div>
 </div>
