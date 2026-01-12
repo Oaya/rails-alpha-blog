@@ -6,7 +6,7 @@ gem "rails", "~> 7.2.3"
 gem "sprockets-rails"
 
 gem "dartsass-rails"
-gem "bootstrap", "~> 5.3.3"
+gem "bootstrap", "~> 5.3.8"
 
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
